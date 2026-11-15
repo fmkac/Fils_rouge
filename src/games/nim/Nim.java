@@ -6,8 +6,8 @@ public class Nim {
     private String j1; // joueur1
     private String j2; // joueur2
 
-    private int n_courant; //nb courant allumette
-    private String j_courant; //nom du joueur courant
+    private int NCurrent; //nb courant allumette
+    private String JCurrent; //nom du joueur courant
 
 
     public Nim(int n, int k, String j1, String j2) {
@@ -16,8 +16,8 @@ public class Nim {
         this.j1= j1;
         this.j2 = j2;
 
-        this.n_courant = n;
-        this.j_courant = j1;
+        this.NCurrent = n;
+        this.JCurrent = j1;
     }
 
 
@@ -26,11 +26,11 @@ public class Nim {
     }
 
     public int getCurrentNbMatches() {
-        return this.n_courant;
+        return this.NCurrent;
     }
 
     public String getCurrentPlayer() {
-        return this.j_courant;
+        return this.JCurrent;
     }
 
 
@@ -40,17 +40,17 @@ public class Nim {
 
 
     public void removeMatches(int r) {
-        this.n_courant = this.n_courant-r;
-        if (j_courant.equals(this.j1)) {
-            j_courant = (this.j2);
+        this.NCurrent = this.NCurrent-r;
+        if (JCurrent.equals(this.j1)) {
+            JCurrent = (this.j2);
         }
         else {
-            j_courant = this.j1;
+            JCurrent = this.j1;
         }
     }
 
     public boolean isValid(int r) {
-        if (r>0 && r<=this.n_courant && r<= this.k) {
+        if (r>0 && r<=this.NCurrent && r<= this.k) {
             return true;
         }
         else {
@@ -59,7 +59,7 @@ public class Nim {
     }
 
     public boolean isOver() {
-        if (this.n_courant == 0) {
+        if (this.NCurrent == 0) {
             return true;
         }
         else {
@@ -69,7 +69,7 @@ public class Nim {
 
     public String getWinner() {
         if (isOver()) {
-            return this.j_courant;
+            return this.JCurrent;
         }
         else {
             return null;
