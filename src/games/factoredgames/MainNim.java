@@ -1,4 +1,4 @@
-package games.nim;
+package games.factoredgames;
 import java.util.Scanner;
 
 public class Main {

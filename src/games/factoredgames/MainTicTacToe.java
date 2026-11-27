@@ -1,4 +1,4 @@
-package games.tictactoe;
+package games.factoredgames;
 
 import java.util.Scanner;
 
