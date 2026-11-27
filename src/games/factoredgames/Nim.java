@@ -3,21 +3,21 @@ package games.factoredgames;
 public class Nim {
     private int n; //nb allumette
     private int k; //nb max pr enleve allumette
-    private String j1; // joueur1
-    private String j2; // joueur2
+    private String player1; // joueur1
+    private String player2; // joueur2
 
     private int NCurrent; //nb courant allumette
     private String JCurrent; //nom du joueur courant
 
 
-    public Nim(int n, int k, String j1, String j2) {
+    public Nim(int n, int k, String player1, String player2) {
         this.n = n;
         this.k = k;
-        this.j1= j1;
-        this.j2 = j2;
+        this.player1= player1;
+        this.player2 = player2;
 
         this.NCurrent = n;
-        this.JCurrent = j1;
+        this.JCurrent = player1;
     }
 
 
@@ -30,7 +30,7 @@ public class Nim {
     }
 
     public String getCurrentPlayer() {
-        return this.JCurrent;
+        return this.currentPlayer;
     }
 
 
@@ -41,11 +41,11 @@ public class Nim {
 
     public void removeMatches(int r) {
         this.NCurrent = this.NCurrent-r;
-        if (JCurrent.equals(this.j1)) {
-            JCurrent = (this.j2);
+        if (currentPlayer.equals(this.player1)) {
+            currentPlayer = (this.player2);
         }
         else {
-            JCurrent = this.j1;
+            currentPlayer = this.player1;
         }
     }
 
@@ -69,7 +69,7 @@ public class Nim {
 
     public String getWinner() {
         if (isOver()) {
-            return this.JCurrent;
+            return this.currentPlayer;
         }
         else {
             return null;
