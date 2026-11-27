@@ -10,9 +10,24 @@ public class Main {
         while (!game.isOver()) {
             System.out.println(game.situationToString());
             String joueur = game.getCurrentPlayer();
-            System.out.println("C'est au joueur " + joueur + " de jouer : ");
-            int r = lireEntier(scanner, "ligne (0 à 2) : ");
-            int c = lireEntier(scanner, "colonne (0 à 2) : ");
+            System.out.println("c'est au joueur " + joueur + " de jouer : ");
+
+
+            System.out.print("Ligne (0 à 2) : ");
+            while (!scanner.hasNextInt()) {
+                System.out.println("il y a une erreur dans votre saissis. ressayez :");
+                scanner.next(); 
+            }
+            int r = scanner.nextInt();
+            
+
+            System.out.print("Colonne (0 à 2) : ");
+            while (!scanner.hasNextInt()) {
+                System.out.println("il y a une erreur dans votre saissis. ressayez :");
+                scanner.next(); 
+            }
+            int c = scanner.nextInt();
+
             if (game.isValid(r, c)) {
                 game.execute(r, c);
             } else {
@@ -28,15 +43,5 @@ public class Main {
             System.out.println("match nul !");
         }
         scanner.close();
-    }
-
-    public static int lireEntier(Scanner scan, String message) {
-        System.out.print(message);
-        try {
-            return Integer.parseInt(scan.next());
-        } catch (NumberFormatException exception) {
-            System.out.println("Le nombre que vous avez saissis n'est pas valide ressayez : ");
-            return lireEntier(scan, message);
-        }
     }
 }
