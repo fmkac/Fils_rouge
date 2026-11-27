@@ -1,7 +1,7 @@
 package games.factoredgames;
 import java.util.Scanner;
 
-public class Main {
+public class MainNim {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -53,7 +53,7 @@ public class Main {
                 }
             }
 
-            game.removeMatches(move);
+            game.execute(move);
         }
 
         System.out.println(game.situationToString());

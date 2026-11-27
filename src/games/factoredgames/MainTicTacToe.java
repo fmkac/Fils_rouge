@@ -2,7 +2,7 @@ package games.factoredgames;
 
 import java.util.Scanner;
 
-public class Main {
+public class MainTicTacToe {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         TicTacToe game = new TicTacToe("X", "O");
