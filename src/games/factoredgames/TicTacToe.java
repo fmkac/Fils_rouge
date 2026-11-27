@@ -22,7 +22,9 @@ public class TicTacToe{
         return this.currentPlayer; 
     }
 
-    public void execute(int row , int col){
+    public void execute(int move){
+        int col = move% 3 ;
+        int row = (move-col)/3 ;
         if (getCurrentPlayer().equals(this.player1)){
              tab[row][col] = this.player1;
              this.currentPlayer = this.player2; 
@@ -33,7 +35,9 @@ public class TicTacToe{
         }
     }
 
-    public boolean isValid(int row, int col){
+    public boolean isValid(int move){
+        int col = move% 3 ;
+        int row = (move-col)/3 ;
         if (row >= 0 && row < 3 && col >= 0 && col < 3) {
             return ".".equals(this.tab[row][col]);
         }

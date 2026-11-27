@@ -33,7 +33,10 @@ public class TicTacToe{
         }
     }
 
-    public boolean isValid(int row, int col){
+    public boolean isValid(int move){
+        int col = move % 3 ; 
+        int row = move % 3 - col ; 
+        
         if (row >= 0 && row < 3 && col >= 0 && col < 3) {
             return ".".equals(this.tab[row][col]);
         }

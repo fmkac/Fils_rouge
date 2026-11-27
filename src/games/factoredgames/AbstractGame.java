@@ -1,0 +1,31 @@
+package games.factoredgames ;
+
+public abstract class AbstractGame{
+    protected String player1 ; 
+    protected String player2 ;
+    protected String currentPlayer ; 
+
+
+    public AbstractGame(String player1 , String player2 ){
+        this.player1 = player1 ; 
+        this.player2 = player2 ; 
+        this.currentPlayer = player1 ; 
+    }
+
+    protected abstract void doExecute(int n) ; 
+    
+    public void execute(int move ){
+        doExecute(move);
+        if (getCurrentPlayer().equals(this.player1)){
+            this.currentPlayer = this.player2 ; 
+
+        }
+        else if (getCurrentPlayer().equals(this.player2)){
+            this.currentPlayer = this.player1 ; 
+        }
+    }
+
+    public String getCurrentPlayer(){
+        return this.currentPlayer; 
+    }
+}
