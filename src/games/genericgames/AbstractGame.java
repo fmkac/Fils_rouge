@@ -1,4 +1,4 @@
-package games.factoredgames ;
+package games.genericgames ;
 
 public abstract class AbstractGame{
     protected String player1 ; 

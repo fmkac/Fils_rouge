@@ -1,4 +1,4 @@
-package games.factoredgames;
+package games.genericgames;
 
 public class Nim extends AbstractGame {
     private int NbMatches; //nb allumette i
