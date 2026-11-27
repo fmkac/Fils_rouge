@@ -7,7 +7,7 @@ public class Nim {
     private String player2; // joueur2
 
     private int NCurrent; //nb courant allumette
-    private String JCurrent; //nom du joueur courant
+    private String currentPlayer; //nom du joueur courant
 
 
     public Nim(int n, int k, String player1, String player2) {
@@ -17,7 +17,7 @@ public class Nim {
         this.player2 = player2;
 
         this.NCurrent = n;
-        this.JCurrent = player1;
+        this.currentPlayer = player1;
     }
 
 
