@@ -1,18 +1,16 @@
 package games.tictactoe;
 
-import java.util.HashMap;
-
 public class TicTacToe{
-    private String joueur1 ; 
-    private String joueur2 ; 
+    private String player1 ; 
+    private String player2 ; 
     private String[][] tab ; 
-    private String joueurCourent ; 
+    private String currentPlayer; 
 
-    public TicTacToe(String joueur1, String joueur2){
-        this.joueur1 = joueur1 ; 
-        this.joueur2 = joueur2 ; 
+    public TicTacToe(String player1, String player2){
+        this.player1 = player1 ; 
+        this.player2 = player2 ; 
         this.tab = new String[3][3] ; 
-        this.joueurCourent = joueur1; 
+        this.currentPlayer = player1; 
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
                 this.tab[r][c] = ".";
@@ -21,17 +19,17 @@ public class TicTacToe{
     }
 
     public String getCurrentPlayer(){
-        return this.joueurCourent; 
+        return this.currentPlayer; 
     }
 
     public void execute(int row , int col){
-        if (getCurrentPlayer().equals(this.joueur1)){
-             tab[row][col] = this.joueur1;
-             this.joueurCourent = this.joueur2; 
+        if (getCurrentPlayer().equals(this.player1)){
+             tab[row][col] = this.player1;
+             this.currentPlayer = this.player2; 
         }
         else{
-            tab[row][col] = this.joueur2;
-            this.joueurCourent = this.joueur1; 
+            tab[row][col] = this.player2;
+            this.currentPlayer = this.player1; 
         }
     }
 
@@ -57,8 +55,8 @@ public class TicTacToe{
     }
 
     public String getWinner() {
-        String[] joueurs = {this.joueur1, this.joueur2};
-        for (String j : joueurs) {
+        String[] players = {this.player1, this.player2};
+        for (String j : players) {
             for (int r = 0; r < 3; r++) {
                 if (wins(j, r, 0, 0, 1)) {
                     return j;
