@@ -12,4 +12,8 @@ public interface Game {
     Player getWinner();
 
     List<Integer> validMoves();
+
+    String moveToString(int move);
+    String situationToString();
+    Game copy();
 }
