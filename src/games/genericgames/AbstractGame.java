@@ -1,12 +1,14 @@
 package games.genericgames ;
 
-public abstract class AbstractGame{
-    protected String player1 ; 
-    protected String player2 ;
-    protected String currentPlayer ; 
+import games.players.Player;
+
+public abstract class AbstractGame implements Game {
+    protected Player player1 ; 
+    protected Player player2 ;
+    protected Player currentPlayer ; 
 
 
-    public AbstractGame(String player1 , String player2 ){
+    public AbstractGame(Player player1 , Player player2 ){
         this.player1 = player1 ; 
         this.player2 = player2 ; 
         this.currentPlayer = player1 ; 
@@ -25,7 +27,7 @@ public abstract class AbstractGame{
         }
     }
 
-    public String getCurrentPlayer(){
+    public Player getCurrentPlayer(){
         return this.currentPlayer; 
     }
 }
