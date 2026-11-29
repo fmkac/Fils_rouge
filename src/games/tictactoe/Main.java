@@ -1,8 +1,8 @@
-package games.tictactoe;
+package games.factoredgames;
 
 import java.util.Scanner;
 
-public class Main {
+public class MainTicTacToe {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         TicTacToe game = new TicTacToe("X", "O");
@@ -28,8 +28,10 @@ public class Main {
             }
             int c = scanner.nextInt();
 
-            if (game.isValid(r, c)) {
-                game.execute(r, c);
+            int move = 3*r + c ;
+
+            if (r >= 0 && r < 3 && c >= 0 && c < 3 && game.isValid(move)) {
+                game.execute(move);
             } else {
                 System.out.println("coup invalide, ressayez !\n");
             }

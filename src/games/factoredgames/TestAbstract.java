@@ -19,13 +19,13 @@ public class TestAbstract {
         ok = ok && nimTester.testIsOver();
         ok = ok && nimTester.testGetWinner();
 
-        /*TicTacToeTests ticTacToeTester = new TicTacToeTests();
+        TicTacToeTests ticTacToeTester = new TicTacToeTests();
         ok = ok && ticTacToeTester.testExtends();
         ok = ok && ticTacToeTester.testGetCurrentPlayer();
         ok = ok && ticTacToeTester.testExecuteAndIsValid();
         ok = ok && ticTacToeTester.testWins(); // si wins() est implementee
         ok = ok && ticTacToeTester.testGetWinner();
-        ok = ok && ticTacToeTester.testIsOver();*/
+        ok = ok && ticTacToeTester.testIsOver();
 
         System.out.println(ok ? "All tests OK" : "At least one test KO");
     }
