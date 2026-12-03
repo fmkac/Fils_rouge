@@ -20,5 +20,10 @@ public class RandomPlayer implements Player {
         return move ; 
 
     }
+
+    @Override 
+    public String toString(){
+        return "Joueur aléatoire n° " + this.hashCode() ;
+    }
     
 }
