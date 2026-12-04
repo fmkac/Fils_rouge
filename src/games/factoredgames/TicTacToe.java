@@ -4,28 +4,23 @@ public class TicTacToe extends AbstractGame{
     private String[][] tab ; 
 
 
-    public TicTacToe(String player1, String player2){
-        super(player1, player2) ; 
-        this.tab = new String[3][3] ; 
-        for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 3; c++) {
-                this.tab[r][c] = ".";
-            }
-        }
+    public TicTacToe(String player1, String player2) {
+        super(player1, player2);
+        this.tab = new String[3][3];
     }
 
     @Override 
-    public void doExecute(int move){
+    protected  void doExecute(int move){
         int col = move% 3 ;
         int row = (move-col)/3 ;
         tab[row][col] = super.getCurrentPlayer();
     }
 
-    public boolean isValid(int move){
+     public boolean isValid(int move){
         int col = move% 3 ;
         int row = (move-col)/3 ;
         if (row >= 0 && row < 3 && col >= 0 && col < 3) {
-            return ".".equals(this.tab[row][col]);
+            return tab[row][col] == null;
         }
         return false ;
     }
@@ -75,24 +70,33 @@ public class TicTacToe extends AbstractGame{
         }
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                if (".".equals(tab[r][c])) {
+                if (tab[r][c] == null ) {
                     return false; // Il reste des cases à jouer
                 }
             }
         }
         return true;
     }
+
     public String situationToString() {
         String res = "";
+
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                res += this.tab[r][c];
+
+                if (tab[r][c] == null) {
+                    res += ".";
+                } else {
+                    res += tab[r][c].toString();
+                }
+
                 if (c < 2) {
                     res += " ";
                 }
             }
             res += System.lineSeparator();
         }
+
         return res;
     }
     

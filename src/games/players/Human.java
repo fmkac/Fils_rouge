@@ -22,7 +22,7 @@ public class Human implements Player{
             System.out.println(move + " : " + game.moveToString(move));
         }
 
-        System.out.println("choisissez un coup :");
+        System.out.println("choisisez un coup :");
         int move = scanner.nextInt();
 
         while (!game.isValid(move)) {

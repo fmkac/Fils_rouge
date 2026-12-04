@@ -23,7 +23,7 @@ public class RandomPlayer implements Player {
 
     @Override 
     public String toString(){
-        return "Joueur aléatoire n° " + this.hashCode() ;
+        return "Joueur aleatoire n° " + this.hashCode() ;
     }
     
 }

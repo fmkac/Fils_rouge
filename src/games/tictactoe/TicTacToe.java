@@ -6,16 +6,11 @@ public class TicTacToe{
     private String[][] tab ; 
     private String currentPlayer; 
 
-    public TicTacToe(String player1, String player2){
-        this.player1 = player1 ; 
-        this.player2 = player2 ; 
-        this.tab = new String[3][3] ; 
-        this.currentPlayer = player1; 
-        for (int r = 0; r < 3; r++) {
-            for (int c = 0; c < 3; c++) {
-                this.tab[r][c] = ".";
-            }
-        }
+    public TicTacToe(String player1, String player2) {
+        this.player1 = player1;
+        this.player2 = player2;
+        this.tab = new String[3][3];
+        this.currentPlayer = player1;
     }
 
     public String getCurrentPlayer(){
@@ -33,14 +28,8 @@ public class TicTacToe{
         }
     }
 
-    public boolean isValid(int move){
-        int col = move % 3 ; 
-        int row = move % 3 - col ; 
-        
-        if (row >= 0 && row < 3 && col >= 0 && col < 3) {
-            return ".".equals(this.tab[row][col]);
-        }
-        return false ;
+    public boolean isValid(int row, int col) {
+        return row >= 0 && row < 3 && col >= 0 && col < 3 && tab[row][col] == null;
     }
 
     public boolean wins(String joueur, int row, int col , int deltaRow , int deltaCol){
@@ -88,24 +77,33 @@ public class TicTacToe{
         }
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                if (tab[r][c] == ".") {
+                if (tab[r][c] == null ) {
                     return false; // Il reste des cases à jouer
                 }
             }
         }
         return true;
     }
+
     public String situationToString() {
         String res = "";
+
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                res += this.tab[r][c];
+
+                if (tab[r][c] == null) {
+                    res += ".";
+                } else {
+                    res += tab[r][c].toString();
+                }
+
                 if (c < 2) {
                     res += " ";
                 }
             }
             res += System.lineSeparator();
         }
+
         return res;
     }
     

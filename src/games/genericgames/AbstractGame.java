@@ -15,7 +15,7 @@ public abstract class AbstractGame implements Game {
     }
 
     protected abstract void doExecute(int n) ; 
-    
+    @Override
     public void execute(int move ){
         doExecute(move);
         if (getCurrentPlayer().equals(this.player1)){
@@ -26,7 +26,7 @@ public abstract class AbstractGame implements Game {
             this.currentPlayer = this.player1 ; 
         }
     }
-
+    @Override
     public Player getCurrentPlayer(){
         return this.currentPlayer; 
     }

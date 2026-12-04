@@ -16,6 +16,7 @@ public class Orchestrator {
             int move = curPlayer.chooseMove(game);
             game.execute(move);
         }
+        System.out.println(game.situationToString());
         Player winner = this.game.getWinner();
 
         if (winner == null) {

@@ -28,12 +28,12 @@ public class MainTicTacToe {
             }
             int c = scanner.nextInt();
 
-            int move = 3*r + c ;
+         
 
-            if (r >= 0 && r < 3 && c >= 0 && c < 3 && game.isValid(move)) {
-                
+            if (game.isValid(r, c)) {
+                game.execute(r, c);
             } else {
-                System.out.println("coup invalide, ressayez !\n");
+                System.out.println("Coup invalide, réessayez !");
             }
         }
 

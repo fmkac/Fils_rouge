@@ -47,7 +47,7 @@ public class TicTacToe extends AbstractGame{
     }
 
     @Override 
-    public void doExecute(int move){
+    protected void doExecute(int move){
         int col = move% 3 ;
         int row = (move-col)/3 ;
         tab[row][col] = super.getCurrentPlayer();
@@ -124,10 +124,11 @@ public class TicTacToe extends AbstractGame{
 
                 if (tab[r][c] == null) {
                     res += ".";
+                } else if (tab[r][c].equals(player1)) {
+                    res += "X";
                 } else {
-                    res += tab[r][c].toString();
+                    res += "O";
                 }
-
                 if (c < 2) {
                     res += " ";
                 }
